@@ -1,656 +1,357 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="7 Oaks Tree Care — Barrie's ISA-certified arborists. Tree removal, pruning, stump grinding, emergency storm response, and urban forestry consulting. Serving Simcoe County since 2005.">
-  <title>7 Oaks Tree Care | Barrie ON — Professional Arborists</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="7 Oaks Tree Care — Professional tree removal, pruning & stump grinding. Serving the community with safety and expertise. Call 905-773-1733.">
+    <title>7 Oaks Tree Care | Tree Removal &amp; Pruning</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --forest: #0d1f0d;
+            --green: #4CAF50;
+            --green-dark: #388E3C;
+            --bark: #2e1f14;
+            --moss: #1a3320;
+            --text: #e8e8d8;
+            --text-muted: #9aab90;
+            --card-bg: #142414;
+            --card-border: #1f321f;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--forest);
+            color: var(--text);
+            line-height: 1.65;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">400;500;600;700;800&display=swap');
+        /* ── NAV ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(13,31,13,0.94); backdrop-filter: blur(14px);
+            border-bottom: 2px solid rgba(76,175,80,0.3);
+        }
+        nav .container {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 76px;
+        }
+        .logo { font-size: 1.3rem; font-weight: 800; color: #fff; letter-spacing: 0.3px; }
+        .logo i { color: var(--green); margin-right: 10px; }
+        .logo span { color: var(--green); }
+        .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-weight: 600;
+            font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.8px;
+            transition: color 0.25s;
+        }
+        .nav-links a:hover { color: var(--green); }
+        .nav-cta {
+            background: var(--green); color: #fff !important; padding: 10px 20px;
+            border-radius: 4px; font-weight: 700 !important; transition: background 0.3s;
+        }
+        .nav-cta:hover { background: var(--green-dark) !important; }
 
-    /* ========== RESET & BASE ========== */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        /* ── HERO ── */
+        .hero {
+            position: relative; min-height: 100vh; display: flex; align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0; background: url('images/hero.jpg') center/cover no-repeat;
+            opacity: 0.3; filter: brightness(0.45);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(13,31,13,0.75) 0%, rgba(13,31,13,0.92) 100%);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 620px; }
+        .hero-content .badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(76,175,80,0.18); border: 1px solid rgba(76,175,80,0.35);
+            color: var(--green); padding: 8px 18px; border-radius: 100px;
+            font-weight: 700; font-size: 0.78rem; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 22px;
+        }
+        .hero h1 { font-size: 3.8rem; font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 16px; }
+        .hero h1 span { display: block; color: var(--green); font-size: 1.6rem; font-weight: 600; margin-top: 6px; }
+        .hero .subtitle { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 32px; max-width: 480px; }
+        .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 15px 30px; border-radius: 4px; font-weight: 700;
+            text-decoration: none; font-size: 0.95rem; transition: all 0.3s;
+            cursor: pointer; border: none; letter-spacing: 0.4px;
+        }
+        .btn-green { background: var(--green); color: #fff; }
+        .btn-green:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(76,175,80,0.35); }
+        .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); }
+        .btn-outline:hover { border-color: var(--green); color: var(--green); }
 
-    :root {
-      --charcoal: #1E1E1E;
-      --charcoal-light: #2C2C2C;
-      --charcoal-mid: #3A3A3A;
-      --forest: #2E8B57;
-      --forest-hover: #247344;
-      --forest-glow: rgba(46, 139, 87, 0.3);
-      --white: #F5F5F5;
-      --white-pure: #FFFFFF;
-      --gray: #A0A0A0;
-      --gray-light: #C0C0C0;
-      --font-display: 'Bebas Neue', sans-serif;
-      --font-body: 'Inter', sans-serif;
-      --max-width: 1200px;
-      --transition: 0.25s ease;
-    }
+        /* ── SERVICES ── */
+        .services { padding: 100px 0; background: var(--moss); }
+        .section-label {
+            color: var(--green); font-weight: 700; text-transform: uppercase;
+            letter-spacing: 3px; font-size: 0.78rem; margin-bottom: 10px;
+        }
+        .section-title { font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 10px; }
+        .section-subtitle { color: var(--text-muted); margin-bottom: 50px; font-size: 1.05rem; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .service-card {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 8px; padding: 32px 24px; transition: all 0.35s;
+            position: relative;
+        }
+        .service-card:hover {
+            border-color: var(--green); transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+        }
+        .service-card .sc-icon {
+            font-size: 2rem; color: var(--green); margin-bottom: 18px;
+        }
+        .service-card h3 { color: #fff; font-size: 1.1rem; margin-bottom: 10px; }
+        .service-card p { color: var(--text-muted); font-size: 0.9rem; }
 
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      background: var(--charcoal);
-      color: var(--white);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
+        /* ── GALLERY ── */
+        .gallery { padding: 100px 0; background: var(--forest); }
+        .gallery-masonry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .gallery-masonry a { display: block; border-radius: 6px; overflow: hidden; aspect-ratio: 1/1; }
+        .gallery-masonry a:nth-child(3n+1) { aspect-ratio: 3/4; }
+        .gallery-masonry img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s, filter 0.5s;
+            filter: brightness(0.75) saturate(0.8);
+        }
+        .gallery-masonry a:hover img {
+            transform: scale(1.06); filter: brightness(1) saturate(1);
+        }
 
-    h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0.03em; }
-    h2 { font-size: 2.8rem; text-transform: uppercase; margin-bottom: 1rem; }
-    h2 span { color: var(--forest); }
+        /* ── ABOUT ── */
+        .about { padding: 100px 0; background: var(--moss); }
+        .about-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+        .about-left { position: sticky; top: 100px; }
+        .about-left img { width: 100%; border-radius: 8px; border: 2px solid var(--card-border); }
+        .about-right p { margin-bottom: 16px; font-size: 1.02rem; }
+        .cert-list {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px;
+        }
+        .cert-item {
+            display: flex; align-items: center; gap: 10px;
+            background: var(--card-bg); padding: 14px 16px; border-radius: 6px;
+            border: 1px solid var(--card-border); font-size: 0.88rem; font-weight: 600;
+        }
+        .cert-item i { color: var(--green); }
 
-    section { padding: 5rem 2rem; }
-    .container { max-width: var(--max-width); margin: 0 auto; }
+        /* ── CONTACT ── */
+        .contact { padding: 100px 0; background: var(--forest); }
+        .contact-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+        .contact-details { display: flex; flex-direction: column; gap: 20px; }
+        .contact-block {
+            display: flex; gap: 18px; background: var(--card-bg); padding: 24px;
+            border-radius: 8px; border: 1px solid var(--card-border);
+            transition: border-color 0.3s;
+        }
+        .contact-block:hover { border-color: var(--green); }
+        .contact-block .cb-icon {
+            width: 48px; height: 48px; border-radius: 8px; background: rgba(76,175,80,0.12);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--green); font-size: 1.2rem; flex-shrink: 0;
+        }
+        .contact-block h4 { color: #fff; font-size: 0.95rem; margin-bottom: 4px; }
+        .contact-block p, .contact-block a { color: var(--text-muted); font-size: 0.9rem; }
+        .contact-block a { color: var(--green); font-weight: 700; text-decoration: none; }
+        .contact-emergency {
+            background: rgba(76,175,80,0.08); border: 1px solid rgba(76,175,80,0.3);
+            padding: 28px; border-radius: 8px; display: flex; align-items: center; gap: 18px;
+        }
+        .contact-emergency i { font-size: 2rem; color: var(--green); }
+        .contact-emergency h3 { color: var(--green); font-size: 1.2rem; margin-bottom: 4px; }
+        .contact-emergency p { color: var(--text-muted); font-size: 0.9rem; }
 
-    a { color: var(--forest); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+        /* ── FOOTER ── */
+        footer {
+            background: #081408; padding: 28px 0; text-align: center;
+            border-top: 2px solid rgba(76,175,80,0.25);
+        }
+        footer p { color: var(--text-muted); font-size: 0.83rem; }
 
-    /* ========== NAVIGATION ========== */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      background: rgba(30, 30, 30, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      padding: 0 2rem;
-    }
-    .nav-inner {
-      max-width: var(--max-width); margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 70px;
-    }
-    .nav-logo {
-      font-family: var(--font-display); font-size: 1.8rem;
-      color: var(--forest); letter-spacing: 0.05em;
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .nav-logo .star { font-size: 1.2rem; color: var(--forest); }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--white); font-weight: 500; font-size: 0.9rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
-      transition: color var(--transition); text-decoration: none;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--forest); }
-    .nav-cta a {
-      background: var(--forest); color: var(--white-pure); padding: 0.55rem 1.4rem;
-      border-radius: 4px; font-weight: 600; font-size: 0.85rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
-      transition: background var(--transition); text-decoration: none;
-    }
-    .nav-cta a:hover { background: var(--forest-hover); text-decoration: none; }
-
-    /* Mobile nav toggle */
-    .nav-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.8rem; cursor: pointer; }
-
-    /* ========== HERO ========== */
-    .hero {
-      position: relative; min-height: 100vh; display: flex; align-items: center;
-      background: linear-gradient(135deg, #1A1A1A 0%, #252525 40%, #1E1E1E 100%);
-            background-image: url("images/hero.jpg");
-            background-size: cover;
-            background-position: center;
-            background-blend-mode: multiply;
-            box-shadow: inset 0 0 0 2000px rgba(0,0,0,0.38);
-      padding-top: 70px; overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; top: -80px; right: -80px;
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, var(--forest-glow) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: '';
-      position: absolute; bottom: -60px; left: -60px;
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(34,139,34,0.15) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 2; z-index: 2; max-width: 750px; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(34, 139, 34, 0.15); border: 1px solid rgba(34, 139, 34, 0.3);
-      padding: 0.45rem 1rem; border-radius: 50px;
-      font-size: 0.85rem; font-weight: 500; color: var(--forest);
-      margin-bottom: 1.5rem; letter-spacing: 0.04em;
-    }
-    .hero-badge .stars { color: #6BBF6B; font-size: 0.9rem; letter-spacing: 2px; }
-    .hero h1 {
-      font-size: 4.2rem; line-height: 1.08; text-transform: uppercase;
-      margin-bottom: 1.2rem;
-    
-            text-shadow: 0 2px 16px rgba(0,0,0,0.75), 0 1px 4px rgba(0,0,0,0.5);}
-    .hero h1 .accent { color: var(--forest); }
-    .hero p {
-      font-size: 1.2rem; color: var(--gray-light); max-width: 520px;
-      margin-bottom: 2.5rem; font-weight: 300;
-    
-            text-shadow: 0 1px 8px rgba(0,0,0,0.7);}
-    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-block; padding: 0.85rem 2rem; border-radius: 4px;
-      font-weight: 600; font-size: 0.95rem; text-transform: uppercase;
-      letter-spacing: 0.05em; cursor: pointer; text-decoration: none;
-      transition: all var(--transition); border: none; font-family: var(--font-body);
-    }
-    .btn-primary { background: var(--forest); color: var(--white-pure); }
-    .btn-primary:hover { background: var(--forest-hover); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(34,139,34,0.35); text-decoration: none; }
-    .btn-outline { background: transparent; color: var(--white); border: 2px solid var(--white); }
-    .btn-outline:hover { background: var(--white); color: var(--charcoal); text-decoration: none; }
-
-    .hero-visual {
-      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-      width: 42%; max-width: 550px; opacity: 0.35; pointer-events: none;
-    }
-    .hero-visual img { width: 100%; filter: brightness(0.7); }
-
-    /* ========== SERVICES ========== */
-    #services {
-      background: var(--charcoal-light);
-      text-align: center;
-    }
-    .services-subtitle { color: var(--gray); max-width: 500px; margin: 0 auto 3.5rem; }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-    }
-    .service-card {
-      background: var(--charcoal);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px; padding: 2.5rem 2rem;
-      text-align: left; transition: all var(--transition);
-      position: relative; overflow: hidden;
-    }
-    .service-card::after {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-      height: 3px; background: var(--forest);
-      transform: scaleX(0); transition: transform var(--transition);
-    }
-    .service-card:hover { border-color: rgba(34,139,34,0.3); transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
-    .service-card:hover::after { transform: scaleX(1); }
-    .service-icon {
-      width: 56px; height: 56px; border-radius: 12px;
-      background: rgba(34,139,34,0.12); display: flex; align-items: center; justify-content: center;
-      font-size: 1.6rem; margin-bottom: 1.2rem;
-    }
-    .service-card h3 { font-size: 1.5rem; margin-bottom: 0.6rem; font-family: var(--font-display); }
-    .service-card p { color: var(--gray); font-size: 0.95rem; }
-
-    /* ========== ABOUT ========== */
-    #about { background: var(--charcoal); }
-    .about-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
-      align-items: center;
-    }
-    .about-text h2 { margin-bottom: 1.5rem; }
-    .about-text p { color: var(--gray-light); margin-bottom: 1.2rem; font-size: 1.05rem; }
-    .about-highlights {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
-      margin-top: 2rem;
-    }
-    .highlight-item {
-      display: flex; align-items: flex-start; gap: 0.8rem;
-      padding: 1rem; background: var(--charcoal-light); border-radius: 6px;
-      border-left: 3px solid var(--forest);
-    }
-    .highlight-item .num {
-      font-family: var(--font-display); font-size: 1.8rem; color: var(--forest);
-      line-height: 1;
-    }
-    .highlight-item .label { font-size: 0.85rem; color: var(--gray-light); }
-    .about-image {
-      background: linear-gradient(135deg, var(--charcoal-light), var(--charcoal-mid));
-      border-radius: 12px; height: 400px; display: flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(255,255,255,0.06); position: relative; overflow: hidden;
-    }
-    .about-image::before {
-      content: '015'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
-      font-size: 6rem; opacity: 0.15;
-    }
-    .about-image .overlay-text {
-      position: absolute; bottom: 1.5rem; right: 1.5rem;
-      font-family: var(--font-display); font-size: 1.4rem;
-      color: var(--forest); letter-spacing: 0.05em;
-    }
-
-    /* ========== REVIEWS ========== */
-    #reviews { background: var(--charcoal-light); text-align: center; }
-    .reviews-badge {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      margin-bottom: 2.5rem; font-size: 1.2rem;
-    }
-    .reviews-badge .big-stars {
-      color: #6BBF6B; font-size: 2.2rem; letter-spacing: 3px;
-    }
-    .reviews-badge .score {
-      font-family: var(--font-display); font-size: 3rem; color: var(--forest);
-      line-height: 1;
-    }
-    .reviews-source {
-      font-size: 0.9rem; color: var(--gray);
-    }
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 2rem;
-      text-align: left;
-    }
-    .testimonial-card {
-      background: var(--charcoal);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px; padding: 2rem;
-      position: relative;
-    }
-    .testimonial-card .quote-mark {
-      font-size: 3rem; color: var(--forest); line-height: 1; margin-bottom: 0.5rem;
-      font-family: Georgia, serif;
-    }
-    .testimonial-card .quote { color: var(--white); font-size: 1rem; margin-bottom: 1.2rem; font-style: italic; }
-    .testimonial-card .author { color: var(--forest); font-weight: 600; font-size: 0.9rem; }
-    .testimonial-card .author-location { color: var(--gray); font-size: 0.8rem; }
-    .testimonial-card .stars-row { color: #6BBF6B; letter-spacing: 2px; margin-bottom: 0.6rem; }
-
-    /* ========== CONTACT ========== */
-    #contact { background: var(--charcoal); }
-    .contact-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
-    }
-    .contact-info h2 { margin-bottom: 1.5rem; }
-    .contact-details { list-style: none; margin-bottom: 2rem; }
-    .contact-details li {
-      display: flex; align-items: flex-start; gap: 1rem;
-      padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
-      color: var(--gray-light);
-    }
-    .contact-details .icon { color: var(--forest); font-size: 1.2rem; flex-shrink: 0; }
-    .contact-details strong { color: var(--white); display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.15rem; }
-
-    .contact-form { background: var(--charcoal-light); padding: 2.5rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); }
-    .contact-form h3 { font-size: 1.6rem; margin-bottom: 1.5rem; }
-    .form-group { margin-bottom: 1.2rem; }
-    .form-group label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-light); margin-bottom: 0.4rem; font-weight: 500; }
-    .form-group input,
-    .form-group textarea,
-    .form-group select {
-      width: 100%; padding: 0.75rem 1rem;
-      background: var(--charcoal); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 4px; color: var(--white); font-family: var(--font-body);
-      font-size: 0.95rem; transition: border-color var(--transition);
-    }
-    .form-group input:focus,
-    .form-group textarea:focus,
-    .form-group select:focus {
-      outline: none; border-color: var(--forest);
-    }
-    .form-group textarea { min-height: 120px; resize: vertical; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .contact-form button { width: 100%; margin-top: 0.5rem; }
-
-    /* ========== FOOTER ========== */
-    footer {
-      background: #151515; padding: 3rem 2rem 2rem;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      text-align: center;
-    }
-    .footer-grid {
-      max-width: var(--max-width); margin: 0 auto 2rem;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem; text-align: left;
-    }
-    .footer-col h4 { color: var(--forest); font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1rem; letter-spacing: 0.04em; }
-    .footer-col p, .footer-col a { color: var(--gray); font-size: 0.9rem; display: block; line-height: 1.8; }
-    .footer-col a:hover { color: var(--forest); text-decoration: none; }
-    .footer-bottom { color: var(--gray); font-size: 0.8rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.04); }
-    .footer-bottom .accent { color: var(--forest); }
-
-    /* ========== RESPONSIVE ========== */
-    @media (max-width: 900px) {
-      h2 { font-size: 2.2rem; }
-      .hero h1 { font-size: 2.8rem; }
-      .hero-visual { display: none; }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .about-image { height: 250px; }
-      .form-row { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .nav-toggle { display: block; }
-      .nav-links.mobile-open {
-        display: flex; flex-direction: column; position: absolute;
-        top: 70px; left: 0; right: 0; background: rgba(30,30,30,0.98);
-        padding: 1.5rem 2rem; gap: 1rem;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-      }
-      section { padding: 3.5rem 1.2rem; }
-      .hero { min-height: auto; padding: 8rem 1.2rem 5rem; }
-      .hero h1 { font-size: 2.4rem; }
-      .hero p { font-size: 1rem; }
-      .about-highlights { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: 1fr; }
-      .testimonials-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero h1 span { font-size: 1.2rem; }
+            .services-grid, .gallery-masonry { grid-template-columns: 1fr 1fr; }
+            .about-split { grid-template-columns: 1fr; }
+            .contact-row { grid-template-columns: 1fr; }
+            .section-title { font-size: 1.8rem; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- ==================== NAVIGATION ==================== -->
-  <nav>
-    <div class="nav-inner">
-      <a href="#" class="nav-logo">7 OAKS <span class="star"><i class="fa-solid fa-tree"></i></span></a>
-      <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleNav()">☰</button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#services" onclick="closeNav()">Services</a></li>
-        <li><a href="#about" onclick="closeNav()">About</a></li>
-        <li><a href="#reviews" onclick="closeNav()">Reviews</a></li>
-        <li><a href="#contact" onclick="closeNav()">Contact</a></li>
-      </ul>
-      <div class="nav-cta"><a href="#contact">Get a Quote</a></div>
-    </div>
-  </nav>
-
-  <!-- ==================== HERO ==================== -->
-  <section class="hero" id="home">
-    <div class="container hero-content">
-      <div class="hero-badge">
-        <span class="stars">★★★★★</span> ISA Certified • Fully Insured
-      </div>
-      <h1>Expert Care for Your<br><span class="accent">Urban Forest</span></h1>
-      <p>Barrie's trusted ISA-certified arborists. Tree removal, pruning, stump grinding, and emergency storm services — preserving the health and beauty of your landscape since 2005.</p>
-      <div class="hero-buttons">
-        <a href="#contact" class="btn btn-primary">Get Your Free Estimate</a>
-        <a href="#services" class="btn btn-outline">Our Services</a>
-      </div>
-    </div>
-  </section>
-
-    <!-- ==================== SERVICES ==================== -->
-  <section id="services">
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav>
     <div class="container">
-      <h2>Our <span>Services</span></h2>
-      <p class="services-subtitle">Complete tree care and arborist services for residential and commercial properties across Simcoe County.</p>
-      <div class="services-grid">
-
-        <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-tree"></i></div>
-          <h3>Tree Removal</h3>
-          <p>Safe, controlled tree removal for hazardous, dead, or unwanted trees. Fully insured with crane and bucket truck capabilities for any size job.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
-          <h3>Tree Pruning & Trimming</h3>
-          <p>Expert pruning for health, structure, and aesthetics. Crown cleaning, thinning, raising, and reduction by certified arborists.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-hammer"></i></div>
-          <h3>Stump Grinding</h3>
-          <p>Complete stump removal below grade. We grind stumps of any size, leaving your yard clean and ready for replanting or landscaping.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-          <h3>Emergency Storm Response</h3>
-          <p>24/7 emergency tree service. When storms hit, we're ready — dangerous limb removal, fallen tree clearing, and property protection.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-leaf"></i></div>
-          <h3>Tree Health Consulting</h3>
-          <p>ISA-certified arborist assessments. Disease diagnosis, treatment plans, fertilisation, and cabling/bracing for at-risk trees.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon"><i class="fa-solid fa-building"></i></div>
-          <h3>Land Clearing</h3>
-          <p>Selective and full lot clearing for construction, development, and landscaping projects. Efficient, permitted, and environmentally conscious.</p>
-        </div>
-
-      </div>
+        <div class="logo"><i class="fa-solid fa-tree"></i> 7 OAKS <span>TREE CARE</span></div>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+        </ul>
     </div>
-  </section>
-<!-- ==================== ABOUT ==================== -->
-  <section id="about">
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
     <div class="container">
-      <div class="about-grid">
-        <div class="about-text">
-          <h2>Proudly <span>Local</span> in Barrie</h2>
-          <p>7 Oaks Tree Care & Urban Forestry Consultants Inc. is an ISA-certified arborist company serving Barrie and Simcoe County. We specialize in tree removal, pruning, stump grinding, and emergency storm response for residential and commercial clients.. Our team of certified arborists brings decades of combined experience to every job — from precision pruning to complex crane removals. Fully insured and WSIB-covered.</p>
-          <p>With a relentless commitment to quality, we treat every project — big or small — with the same care and attention to detail. No shortcuts, no compromises. Just exceptional results backed by our 5-star reputation.</p>
-          <div class="about-highlights">
-            <div class="highlight-item">
-              <div class="num">5★</div>
-              <div class="label">YellowPages rating — trusted by your neighbours across Barrie</div>
+        <div class="hero-content">
+            <div class="badge"><i class="fa-solid fa-leaf"></i> Certified Arborists</div>
+            <h1>Expert Tree Care <span> Removal &middot; Pruning &middot; Stump Grinding </span></h1>
+            <p class="subtitle">Serving the community with safe, professional tree services. From emergency storm cleanup to precision pruning, we handle trees of any size.</p>
+            <div class="hero-btns">
+                <a href="tel:9057731733" class="btn btn-green"><i class="fa-solid fa-phone"></i> (905) 773-1733</a>
+                <a href="#services" class="btn btn-outline">Our Services</a>
             </div>
-            <div class="highlight-item">
-              <div class="num">SC</div>
-              <div class="label">Serving all of Simcoe County — Barrie, Innisfil, Orillia &amp; beyond</div>
-            </div>
-            <div class="highlight-item">
-              <div class="num">100%</div>
-              <div class="label">Satisfaction guaranteed on every project — interior &amp; exterior</div>
-            </div>
-            <div class="highlight-item">
-              <div class="num"><i class="fa-solid fa-house"></i></div>
-              <div class="label">Residential &amp; commercial tree care specialists</div>
-            </div>
-          </div>
         </div>
-        <div class="about-image">
-          <div class="overlay-text">BARRIE, ON</div>
-        </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <!-- ==================== REVIEWS ==================== -->
-  <section id="reviews">
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="services" id="services">
     <div class="container">
-      <h2>What Our <span>Clients Say</span></h2>
-      <div class="reviews-badge">
-        <span class="big-stars">★★★★★</span>
-        <span class="score">5.0</span>
-      </div>
-      <p class="reviews-source">Rating on YellowPages &bull; Barrie, ON</p>
-      <br>
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Complete Tree Services</h2>
+        <p class="section-subtitle">Safe, insured, and professional &mdash; from root to crown.</p>
+        <div class="services-grid">
 
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="quote-mark">&#8220;</div>
-          <div class="stars-row">★★★★★</div>
-          <p class="quote">7 Oaks removed a massive 60-foot maple that was threatening our house after the storm. The crew was incredible — professional, safe, and cleaned up everything spotlessly. Can't recommend them enough!</p>
-          <div class="author">Sarah M.</div>
-          <div class="author-location">Barrie, ON</div>
-        </div>
+            <div class="service-card">
+                <div class="sc-icon"><i class="fa-solid fa-tree"></i></div>
+                <h3>Tree Removal</h3>
+                <p>Safe dismantling and removal of hazardous, dead, or unwanted trees. Fully insured with crane-assisted options for the toughest jobs.</p>
+            </div>
 
-        <div class="testimonial-card">
-          <div class="quote-mark">&#8220;</div>
-          <div class="stars-row">★★★★★</div>
-          <p class="quote">Had three ash trees pruned and shaped — the difference is incredible. More light, healthier trees, and the crew explained everything they were doing. True professionals.</p>
-          <div class="author">Dave &amp; Lisa R.</div>
-          <div class="author-location">Innisfil, ON</div>
-        </div>
+            <div class="service-card">
+                <div class="sc-icon"><i class="fa-solid fa-scissors"></i></div>
+                <h3>Pruning &amp; Trimming</h3>
+                <p>Structural pruning, crown thinning, deadwood removal, and shaping to promote healthy growth and reduce storm risk.</p>
+            </div>
 
-        <div class="testimonial-card">
-          <div class="quote-mark">&#8220;</div>
-          <div class="stars-row">★★★★★</div>
-          <p class="quote">7 Oaks ground six large stumps in under two hours. Clean, level, ready for sod. Fair pricing and the guys were genuinely nice. Will use them for annual pruning.</p>
-          <div class="author">Mike T.</div>
-          <div class="author-location">Orillia, ON</div>
+            <div class="service-card">
+                <div class="sc-icon"><i class="fa-solid fa-gear"></i></div>
+                <h3>Stump Grinding</h3>
+                <p>Complete stump removal below grade with commercial-grade grinders. Clean up, fill, and level &mdash; ready for planting or sod.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="sc-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Emergency Storm Service</h3>
+                <p>24/7 response for storm-damaged trees, fallen limbs, and hazardous situations. Fast, safe, and thorough.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="sc-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>Tree Health Assessment</h3>
+                <p>Certified arborist evaluations for disease, structural integrity, and risk. We'll tell you what your trees need to thrive.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="sc-icon"><i class="fa-solid fa-truck"></i></div>
+                <h3>Debris Cleanup &amp; Hauling</h3>
+                <p>Full site cleanup after every job. We haul away branches, logs, and wood chips &mdash; or leave firewood if you prefer.</p>
+            </div>
+
         </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <!-- ==================== CONTACT ==================== -->
-  <section id="contact">
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<section class="gallery" id="gallery">
     <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h2>Get in <span>Touch</span></h2>
-          <p style="color:var(--gray-light); margin-bottom:2rem;">Need tree work? Reach out for a free, no-obligation estimate. We serve Barrie and all of Simcoe County.</p>
-
-          <ul class="contact-details">
-            <li>
-              <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
-              <div>
-                <strong>Address</strong>
-                Barrie, ON — Simcoe County
-              </div>
-            </li>
-            <li>
-              <span class="icon"><i class="fa-solid fa-phone"></i></span>
-              <div>
-                <strong>Phone</strong>
-                <a href="tel:+17051234567">(705) 123-4567</a>
-              </div>
-            </li>
-            <li>
-              <span class="icon"><i class="fa-solid fa-envelope"></i></span>
-              <div>
-                <strong>Email</strong>
-                <a href="mailto:info@7oakstreecare.ca">info@7oakstreecare.ca</a>
-              </div>
-            </li>
-            <li>
-              <span class="icon"><i class="fa-solid fa-clock"></i></span>
-              <div>
-                <strong>Hours</strong>
-                Mon–Fri: 7:00 AM – 6:00 PM<br>Sat: 8:00 AM – 4:00 PM
-              </div>
-            </li>
-          </ul>
+        <div class="section-label">Our Work</div>
+        <h2 class="section-title">Recent Tree Projects</h2>
+        <p class="section-subtitle">Every job, big or small, gets our full attention to safety and quality.</p>
+    </div>
+    <div class="container">
+        <div class="gallery-masonry">
+            <a href="images/work-1.jpg" target="_blank"><img src="images/work-1.jpg" alt="Tree project 1" loading="lazy"></a>
+            <a href="images/work-2.jpg" target="_blank"><img src="images/work-2.jpg" alt="Tree project 2" loading="lazy"></a>
+            <a href="images/work-3.jpg" target="_blank"><img src="images/work-3.jpg" alt="Tree project 3" loading="lazy"></a>
+            <a href="images/work-4.jpg" target="_blank"><img src="images/work-4.jpg" alt="Tree project 4" loading="lazy"></a>
+            <a href="images/work-5.jpg" target="_blank"><img src="images/work-5.jpg" alt="Tree project 5" loading="lazy"></a>
+            <a href="images/work-6.jpg" target="_blank"><img src="images/work-6.jpg" alt="Tree project 6" loading="lazy"></a>
+            <a href="images/work-7.jpg" target="_blank"><img src="images/work-7.jpg" alt="Tree project 7" loading="lazy"></a>
+            <a href="images/work-8.jpg" target="_blank"><img src="images/work-8.jpg" alt="Tree project 8" loading="lazy"></a>
         </div>
+    </div>
+</section>
 
-        <div class="contact-form">
-          <h3>Request a <span style="color:var(--forest);">Free Estimate</span></h3>
-          <form id="estimateForm" onsubmit="handleSubmit(event)">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Full Name *</label>
-                <input type="text" id="name" name="name" required placeholder="Your name">
-              </div>
-              <div class="form-group">
-                <label for="phone">Phone *</label>
-                <input type="tel" id="phone" name="phone" required placeholder="(705) 555-0000">
-              </div>
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-split">
+            <div class="about-left">
+                <img src="images/hero.jpg" alt="7 Oaks Tree Care team" loading="lazy">
             </div>
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="you@example.com">
+            <div class="about-right">
+                <div class="section-label">About 7 Oaks</div>
+                <h2 class="section-title">Rooted in Safety &amp; Expertise</h2>
+                <p>7 Oaks Tree Care was built on a simple principle: every tree, every property, and every client deserves the highest standard of care. We're not just tree cutters &mdash; we're certified arborists who understand tree biology, risk assessment, and proper technique.</p>
+                <p>Our team brings decades of combined experience to every job. We use modern equipment, follow ANSI A300 pruning standards, and carry full liability insurance and WSIB coverage for your peace of mind.</p>
+                <p>Whether it's a single ornamental prune or a large-scale emergency removal, we treat your property with the respect it deserves. Clean work, fair pricing, and no surprises.</p>
+                <div class="cert-list">
+                    <div class="cert-item"><i class="fa-solid fa-certificate"></i> ISA Certified Arborists</div>
+                    <div class="cert-item"><i class="fa-solid fa-shield-halved"></i> Fully Insured</div>
+                    <div class="cert-item"><i class="fa-solid fa-hard-hat"></i> WSIB Covered</div>
+                    <div class="cert-item"><i class="fa-solid fa-check-circle"></i> Free Estimates</div>
+                </div>
             </div>
-            <div class="form-group">
-              <label for="service">Service Interested In</label>
-              <select id="service" name="service">
-                <option value="">Select a service…</option>
-                <option value="exterior">Exterior Tree Care</option>
-                <option value="drywall">Pruning & Shaping</option>
-                <option value="stump">Stump Grinding</option>
-                <option value="brick">Brick Tree Care</option>
-                <option value="bathroom">Bathroom Tree Care</option>
-                <option value="ceiling">Ceiling Tree Care</option>
-                <option value="other">Other / Multiple</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="message">Tell Us About Your Tree Job *</label>
-              <textarea id="message" name="message" required placeholder="Briefly describe the tree work you need — removal, pruning, stump grinding…"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Send Estimate Request</button>
-            <p id="formFeedback" style="margin-top:1rem; font-size:0.85rem; display:none;"></p>
-          </form>
         </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>7 Oaks Tree Care</h4>
-        <p>Keeping Barrie safe and green — expert tree care across Simcoe County. Proudly local, fully insured.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Services</h4>
-        <a href="#services">Exterior Tree Care</a>
-        <a href="#services">Pruning & Shaping</a>
-        <a href="#services">Stump Grinding</a>
-        <a href="#services">Brick Tree Care</a>
-      </div>
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <a href="#home">Home</a>
-        <a href="#about">About Us</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p>Barrie, ON — Simcoe County</p>
-        <a href="tel:+17051234567">(705) 123-4567</a>
-        <a href="mailto:info@7oakstreecare.ca">info@7oakstreecare.ca</a>
-      </div>
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Request a Free Quote</h2>
+        <p class="section-subtitle">Call us today for a no-obligation assessment of your tree care needs.</p>
+        <div class="contact-row">
+            <div class="contact-details">
+                <div class="contact-block">
+                    <div class="cb-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div><h4>Phone</h4><p><a href="tel:9057731733">(905) 773-1733</a></p></div>
+                </div>
+                <div class="contact-block">
+                    <div class="cb-icon"><i class="fa-brands fa-facebook-f"></i></div>
+                    <div><h4>Facebook</h4><p>See project photos, reviews &amp; updates</p></div>
+                </div>
+                <div class="contact-block">
+                    <div class="cb-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div><h4>Business Hours</h4><p>Mon&ndash;Fri: 7 AM &ndash; 6 PM<br>Saturday: 8 AM &ndash; 4 PM<br>Sunday: Emergency Only</p></div>
+                </div>
+            </div>
+            <div class="contact-emergency">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <h3>24/7 Emergency Service</h3>
+                    <p>Storm damage? Fallen tree? Dangerous limbs? Call us anytime for immediate response. We're here when you need us most.</p>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="footer-bottom">
-      &copy; 2026 <span class="accent">7 Oaks Tree Care</span>. All rights reserved. | Barrie, Ontario
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+    <div class="container">
+        <p>&copy; 2026 7 Oaks Tree Care. All rights reserved. | (905) 773-1733 | Licensed &amp; Insured</p>
     </div>
-  </footer>
-
-  <!-- ==================== SCRIPTS ==================== -->
-  <script>
-    // Mobile nav toggle
-    function toggleNav() {
-      document.getElementById('navLinks').classList.toggle('mobile-open');
-    }
-    function closeNav() {
-      document.getElementById('navLinks').classList.remove('mobile-open');
-    }
-
-    // Smooth scroll for nav links (fallback)
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    });
-
-    // Contact form handler (demo — no backend)
-    function handleSubmit(e) {
-      e.preventDefault();
-      const feedback = document.getElementById('formFeedback');
-      feedback.style.display = 'block';
-      feedback.style.color = 'var(--forest)';
-      feedback.textContent = '<i class="fa-solid fa-check"></i> Thanks! This is a demo form — we\'ll be in touch shortly.';
-      e.target.reset();
-      setTimeout(() => { feedback.style.display = 'none'; }, 5000);
-    }
-
-    // Active nav link highlight on scroll
-    const sections = document.querySelectorAll('section[id]');
-    window.addEventListener('scroll', () => {
-      let scrollY = window.scrollY + 120;
-      sections.forEach(sec => {
-        const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
-        if (!link) return;
-        if (sec.offsetTop <= scrollY && sec.offsetTop + sec.offsetHeight > scrollY) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
-      });
-    });
-  </script>
+</footer>
 
 </body>
 </html>
