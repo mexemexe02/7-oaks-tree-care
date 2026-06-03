@@ -7,7 +7,8 @@
   <title>7 Oaks Tree Care | Barrie ON — Professional Arborists</title>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">400;500;600;700;800&display=swap');
 
     /* ========== RESET & BASE ========== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -209,7 +210,7 @@
       border: 1px solid rgba(255,255,255,0.06); position: relative; overflow: hidden;
     }
     .about-image::before {
-      content: '🏠';
+      content: '015'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
       font-size: 6rem; opacity: 0.15;
     }
     .about-image .overlay-text {
@@ -342,7 +343,7 @@
   <!-- ==================== NAVIGATION ==================== -->
   <nav>
     <div class="nav-inner">
-      <a href="#" class="nav-logo">7 OAKS <span class="star">🌳</span></a>
+      <a href="#" class="nav-logo">7 OAKS <span class="star"><i class="fa-solid fa-tree"></i></span></a>
       <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleNav()">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#services" onclick="closeNav()">Services</a></li>
@@ -377,37 +378,37 @@
       <div class="services-grid">
 
         <div class="service-card">
-          <div class="service-icon">🌳</div>
+          <div class="service-icon"><i class="fa-solid fa-tree"></i></div>
           <h3>Tree Removal</h3>
           <p>Safe, controlled tree removal for hazardous, dead, or unwanted trees. Fully insured with crane and bucket truck capabilities for any size job.</p>
         </div>
 
         <div class="service-card">
-          <div class="service-icon">✂️</div>
+          <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
           <h3>Tree Pruning & Trimming</h3>
           <p>Expert pruning for health, structure, and aesthetics. Crown cleaning, thinning, raising, and reduction by certified arborists.</p>
         </div>
 
         <div class="service-card">
-          <div class="service-icon">🪓</div>
+          <div class="service-icon"><i class="fa-solid fa-hammer"></i></div>
           <h3>Stump Grinding</h3>
           <p>Complete stump removal below grade. We grind stumps of any size, leaving your yard clean and ready for replanting or landscaping.</p>
         </div>
 
         <div class="service-card">
-          <div class="service-icon">🚨</div>
+          <div class="service-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
           <h3>Emergency Storm Response</h3>
           <p>24/7 emergency tree service. When storms hit, we're ready — dangerous limb removal, fallen tree clearing, and property protection.</p>
         </div>
 
         <div class="service-card">
-          <div class="service-icon">🌿</div>
+          <div class="service-icon"><i class="fa-solid fa-leaf"></i></div>
           <h3>Tree Health Consulting</h3>
           <p>ISA-certified arborist assessments. Disease diagnosis, treatment plans, fertilisation, and cabling/bracing for at-risk trees.</p>
         </div>
 
         <div class="service-card">
-          <div class="service-icon">🏗️</div>
+          <div class="service-icon"><i class="fa-solid fa-building"></i></div>
           <h3>Land Clearing</h3>
           <p>Selective and full lot clearing for construction, development, and landscaping projects. Efficient, permitted, and environmentally conscious.</p>
         </div>
@@ -437,7 +438,7 @@
               <div class="label">Satisfaction guaranteed on every project — interior &amp; exterior</div>
             </div>
             <div class="highlight-item">
-              <div class="num">🏠</div>
+              <div class="num"><i class="fa-solid fa-house"></i></div>
               <div class="label">Residential &amp; commercial tree care specialists</div>
             </div>
           </div>
@@ -498,28 +499,28 @@
 
           <ul class="contact-details">
             <li>
-              <span class="icon">📍</span>
+              <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
               <div>
                 <strong>Address</strong>
                 Barrie, ON — Simcoe County
               </div>
             </li>
             <li>
-              <span class="icon">📞</span>
+              <span class="icon"><i class="fa-solid fa-phone"></i></span>
               <div>
                 <strong>Phone</strong>
                 <a href="tel:+17051234567">(705) 123-4567</a>
               </div>
             </li>
             <li>
-              <span class="icon">✉️</span>
+              <span class="icon"><i class="fa-solid fa-envelope"></i></span>
               <div>
                 <strong>Email</strong>
                 <a href="mailto:info@7oakstreecare.ca">info@7oakstreecare.ca</a>
               </div>
             </li>
             <li>
-              <span class="icon">🕐</span>
+              <span class="icon"><i class="fa-solid fa-clock"></i></span>
               <div>
                 <strong>Hours</strong>
                 Mon–Fri: 7:00 AM – 6:00 PM<br>Sat: 8:00 AM – 4:00 PM
@@ -630,7 +631,7 @@
       const feedback = document.getElementById('formFeedback');
       feedback.style.display = 'block';
       feedback.style.color = 'var(--forest)';
-      feedback.textContent = '✓ Thanks! This is a demo form — we\'ll be in touch shortly.';
+      feedback.textContent = '<i class="fa-solid fa-check"></i> Thanks! This is a demo form — we\'ll be in touch shortly.';
       e.target.reset();
       setTimeout(() => { feedback.style.display = 'none'; }, 5000);
     }
