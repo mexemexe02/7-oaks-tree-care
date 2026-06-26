@@ -187,7 +187,18 @@
             .contact-row { grid-template-columns: 1fr; }
             .section-title { font-size: 1.8rem; }
         }
-    </style>
+    /* responsive */
+@media(max-width:768px){
+  .services-grid,.hero-grid{grid-template-columns:1fr!important}
+  .nav-links{display:none}.nav-toggle{display:block}
+  .hero{min-height:auto;padding:40px 0}
+  h1{font-size:1.6rem}
+}
+@media(max-width:480px){
+  .section{padding:40px 16px}
+  .btn{width:100%;text-align:center}
+}
+</style>
 </head>
 <body>
 
